@@ -1,0 +1,6 @@
+google-genai
+chromadb
+tokenizers<1
+pypdf
+streamlit
+python-dotenv

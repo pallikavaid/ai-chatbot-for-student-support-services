@@ -1,2 +1,28 @@
-# ai-chatbot-for-student-support-services
-AI chatbot that answers student queries from college documents, with source references. Built in Python as an IBM–Nasscom internship project.
+# Ace: AI Chatbot for Student Support Services
+
+Built in Python as an IBM–Nasscom internship project.
+
+A retrieval-augmented (RAG) chatbot that answers student questions from
+college and university documents and shows its sources.
+
+## Features
+- Streaming answers, with a cache for repeated questions
+- Source passages for each answer
+- English, Hindi and Hinglish replies
+- Short or detailed answers and simple follow-ups
+- Suggested questions, downloads, feedback and chat logs
+
+## Architecture
+```mermaid
+flowchart LR
+  A[PDFs] --> B[Chunks] --> C[(ChromaDB)]
+  Q[Question] --> C --> P[Prompt with passages] --> G[Gemini] --> R[Answer]
+```
+
+## Run locally
+1. `pip install -r requirements.txt`
+2. Copy `.env.example` to `.env` and add your key
+3. `streamlit run app.py`
+
+## Limitations
+Text PDFs only. Questions work best in English. Calendar dates are tentative.

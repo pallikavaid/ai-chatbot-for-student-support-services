@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+.chroma/
+results.csv
+feedback.csv
+chat_logs.csv
