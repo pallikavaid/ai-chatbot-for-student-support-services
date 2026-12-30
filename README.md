@@ -11,6 +11,17 @@ college and university documents and shows its sources.
 - English, Hindi and Hinglish replies
 - Short or detailed answers and simple follow-ups
 - Suggested questions, downloads, feedback and chat logs
+- Understands spelling mistakes and finds the syllabus by branch and year
+
+## Tech Stack
+
+- **Language:** Python
+- **LLM:** Google Gemini API
+- **Vector Database:** ChromaDB
+- **Framework:** Streamlit
+- **Document Processing:** PyPDF
+- **Retrieval:** RAG
+
 
 ## Screenshots
 ![Home](screenshots/home.png)
@@ -29,6 +40,13 @@ flowchart LR
 1. `pip install -r requirements.txt`
 2. Copy `.env.example` to `.env` and add your key
 3. `streamlit run app.py`
+
+## Author
+
+**Pallika Vaid**
+
+B.Tech Mechanical Engineering Student
+JSS Academy of Technical Education, Noida
 
 ## Limitations
 Text PDFs only. Questions work best in English. Calendar dates are tentative.
