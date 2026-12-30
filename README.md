@@ -12,6 +12,12 @@ college and university documents and shows its sources.
 - Short or detailed answers and simple follow-ups
 - Suggested questions, downloads, feedback and chat logs
 
+## Screenshots
+![Home](screenshots/home.png)
+![Syllabus answer](screenshots/answer1.png)
+![Calendar answer](screenshots/answer2.png)
+![Sources](screenshots/sources.png)
+
 ## Architecture
 ```mermaid
 flowchart LR
