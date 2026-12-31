@@ -11,6 +11,8 @@ load_dotenv()
 client = genai.Client()
 MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
 GREETINGS = {"hi", "hello", "hey", "namaste"}
+DATE_WORDS = ("calendar", "holiday", "break", "vacation", "deepavali", "diwali",
+              "holi", "exam", "cia", "sessional", "fest", "when", "date")
 
 
 def reply(text):
@@ -68,6 +70,13 @@ def answer_stream(question, collection, previous="", language="English",
         where = {"source": {"$in": names}}
         first = collection.get(where={"$and": [where, {"page": {"$lte": 3}}]})
         pieces = list(zip(first["documents"], first["metadatas"]))
+    elif any(word in question.lower() for word in DATE_WORDS):
+        # Read the whole calendar so no date is missed
+        names = [p.name for p in DATA.glob("*.pdf")
+                 if "calendar" in p.name.lower()]
+        if names:
+            calendar = collection.get(where={"source": {"$in": names}})
+            pieces = list(zip(calendar["documents"], calendar["metadatas"]))
 
     found = collection.query(query_texts=[query], n_results=10, where=where)
     pieces += zip(found["documents"][0], found["metadatas"][0])
@@ -84,6 +93,7 @@ def answer_stream(question, collection, previous="", language="English",
     length = "Explain fully with bullet points." if detailed else "Be brief."
     prompt = f"""You are Ace, a student support assistant.
 "ME" means Mechanical Engineering and "CE" means Civil Engineering.
+Deepavali and Diwali are the same festival.
 Use only the context. If the answer is not there, say you don't know and
 suggest asking the college office. Don't introduce yourself.
 For a syllabus, list core subjects and labs semester by semester, then

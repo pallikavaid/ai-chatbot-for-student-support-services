@@ -17,10 +17,10 @@ FACE_URI = "data:image/svg+xml;base64," + base64.b64encode(FACE.encode()).decode
 CSS = """<style>
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap');
 html, body, p, button, textarea {font-family:'DM Sans',sans-serif;}
-.stApp {background:radial-gradient(900px 420px at 50% -10%,#30358066,transparent),#121330;}
+.stApp {background:radial-gradient(900px 420px at 50% -10%,#30358066,transparent),#121330;overflow-x:hidden;}
 #MainMenu, footer, .stAppDeployButton {display:none;}
 .hero {display:flex;gap:18px;align-items:center;margin-bottom:18px;}
-.hero img {width:88px;animation:float 5s ease-in-out infinite;}
+.hero img {width:88px;flex-shrink:0;animation:float 5s ease-in-out infinite;}
 .hero h1 {font-family:'Bricolage Grotesque',sans-serif;font-size:2.6rem;padding:0;margin:0;}
 .hero p {margin:4px 0 0;color:#B9BCE4;}
 .stButton button {min-height:60px;width:100%;border-radius:14px;
@@ -28,7 +28,7 @@ html, body, p, button, textarea {font-family:'DM Sans',sans-serif;}
 .stButton button:hover {border-color:#FFB340;color:#FFB340;}
 [data-testid="stChatMessage"] {border-radius:18px;padding:16px;background:#1C1E47;}
 [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"])
-  {flex-direction:row-reverse;margin-left:20%;background:#3D47A8;}
+  {flex-direction:row-reverse;margin-left:20%;width:80%;box-sizing:border-box;background:#3D47A8;}
 .dots span {display:inline-block;width:8px;height:8px;margin:3px;border-radius:50%;
   background:#FFB340;animation:float 1s infinite;}
 .dots span:nth-child(2){animation-delay:.15s} .dots span:nth-child(3){animation-delay:.3s}

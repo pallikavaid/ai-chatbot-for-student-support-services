@@ -41,7 +41,7 @@ with st.sidebar:
             st.download_button(pdf.stem.replace("_", " "), f.read(), pdf.name)
     st.subheader("Chat")
     chat = "\n\n".join(f"Q: {m['q']}\nA: {m['a']}" for m in history)
-    st.download_button("Download chat", chat, "Ace_chat.txt",
+    st.download_button("Download chat", chat, "ace_chat.txt",
                        disabled=not history)
     if st.button("New chat"):
         history.clear()
@@ -95,7 +95,8 @@ if question:
                 first = next(stream, "")
                 waiting.empty()
                 reply = st.write_stream(chain([first], stream))
-                answer_cache()[key] = (reply, sources)
+                if "don't know" not in reply:
+                    answer_cache()[key] = (reply, sources)
         except Exception as error:
             print(error)
             st.error("Ace couldn't reach the AI service. Please ask again.")
